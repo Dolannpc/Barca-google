@@ -33,3 +33,16 @@
 <script src="bundle.min.js"></script>
 </body>
 </html>
+<script>
+addEventListener("load", function () {
+  var b = document.createElement("button");
+  b.textContent = "Copy my predictions and notes";
+  b.style.cssText = "display:block;width:calc(100% - 32px);margin:16px;padding:14px;border:0;border-radius:12px;background:#edbb00;color:#0b1b2b;font:600 17px sans-serif";
+  b.onclick = function () {
+    var t = localStorage.getItem("barcacompanion:data") || "";
+    if (!t) { b.textContent = "Nothing is saved on this device"; return; }
+    navigator.clipboard.writeText(t).then(function () { b.textContent = "Copied! Now open the new app"; }, function () { prompt("Copy all of this:", t); });
+  };
+  document.body.prepend(b);
+});
+</script>
